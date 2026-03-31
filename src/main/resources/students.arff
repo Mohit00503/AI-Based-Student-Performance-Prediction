@@ -1,0 +1,37 @@
+@RELATION student_performance_v6
+
+@ATTRIBUTE gpa NUMERIC
+@ATTRIBUTE project_marks NUMERIC
+@ATTRIBUTE attendance NUMERIC
+@ATTRIBUTE study_hours NUMERIC
+@ATTRIBUTE participation {low, medium, high}
+@ATTRIBUTE sleep_hours NUMERIC
+@ATTRIBUTE stress_level {low, medium, high}
+@ATTRIBUTE status {Pass, Fail, Distinction}
+
+@DATA
+% DISTINCTION CASES (High Performers)
+4.0,95,98,7,high,8,low,Distinction
+3.8,90,95,6,high,7,low,Distinction
+3.9,92,90,8,high,7,medium,Distinction
+
+% PASS CASES (Stable Students)
+3.0,75,85,5,medium,7,medium,Pass
+2.8,70,80,4,medium,7,low,Pass
+3.2,65,75,4,high,6,medium,Pass
+
+% SENSITIVITY TEST 1: The "Burnout" Case (Good GPA but High Stress/Low Sleep)
+3.0,70,80,5,medium,4,high,Fail
+2.8,65,75,4,low,3,high,Fail
+
+% SENSITIVITY TEST 2: Low Engagement/Attendance
+2.5,50,45,2,low,7,low,Fail
+2.0,40,50,1,low,6,medium,Fail
+
+% SENSITIVITY TEST 3: Borderline Recovery
+2.2,55,70,3,medium,8,low,Pass
+2.4,58,75,4,high,7,low,Pass
+
+% FAIL CASES (Consistently Low)
+1.5,30,20,1,low,5,high,Fail
+1.2,25,10,0,low,4,high,Fail
